@@ -24,9 +24,12 @@ const tick = () => navigator.vibrate?.(8);
  *
  * Numbers are what get called out from the front, and they are the printed
  * collection's numbers — the other book's are internal ids nobody ever says.
- * So the pad dials the collection only. That took away the book toggle, the
- * "not in this book" message and the second way to commit, which is most of
- * what made the old pad crowded: 16 controls, 9 more behind it.
+ * So the pad dials the collection only.
+ *
+ * Searching by words sits at the top of the sheet, looking like the search
+ * field it opens. It used to be a wide bar right under Go, and a thumb
+ * reaching for Go would land on it. Now the two are the sheet's whole height
+ * apart, and nothing sits below Go.
  *
  * The number lives here, not in the page, so every opening starts empty. It
  * used to survive closing: type 24, close, reopen, and the next call became
@@ -72,83 +75,104 @@ export default function NumberPad({ seed = "", recents, onGo, onWordSearch, onCl
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  const keyClass = (dead: boolean) =>
-    `press flex h-16 select-none items-center justify-center rounded-[20px] font-serif text-[1.75rem] tabular-nums touch-manipulation ${
-      dead ? "bg-paper-sunken/40 text-paper-faint/60" : "bg-paper-sunken text-paper-ink"
-    }`;
-
   const shownRecents = recents.slice(0, 3).flatMap((n) => {
     const hymn = getHymn(book, n);
     return hymn ? [hymn] : [];
   });
+
+  /** Every key is the same shape; what it does decides its surface. */
+  const KEY = "press flex h-[3.75rem] select-none items-center justify-center rounded-[1.15rem] touch-manipulation";
+
+  const digitKey = (key: string) => {
+    const dead = isDead(key);
+    return (
+      <button
+        key={key}
+        type="button"
+        onClick={() => {
+          tick();
+          press(key);
+        }}
+        disabled={dead}
+        className={`${KEY} font-serif text-[1.85rem] tabular-nums ${
+          dead
+            ? "bg-paper-key/45 text-paper-faint/45"
+            : "bg-paper-key text-paper-ink shadow-[inset_0_-1.5px_0_var(--rule)]"
+        }`}
+      >
+        {key}
+      </button>
+    );
+  };
 
   return (
     <Overlay label="Go to a hymn by number" placement="bottom" onClose={onClose}>
       <SheetGrip label="Close keypad" />
 
       <div className="px-5 pb-5">
-        {/* What you're about to open: the number large in gold, the hymn's
-            first line under it. Announced as it changes. */}
-        <div
-          role="status"
-          aria-live="polite"
-          aria-label={digits ? undefined : "Type a hymn number"}
-          className="mb-4 flex h-[6.75rem] flex-col items-center justify-center text-center"
+        <button
+          type="button"
+          onClick={onWordSearch}
+          aria-label="Word search"
+          className="press flex min-h-12 w-full items-center gap-2.5 rounded-full bg-paper-sunken px-4 text-left"
         >
+          <Search className="h-[1.1rem] w-[1.1rem] shrink-0 text-paper-faint" />
+          <span className="font-serif text-[1.08rem] text-paper-faint">Search words</span>
+        </button>
+
+        {/* What you are about to open: the number large in gold, the hymn's
+            first line under it. Before a digit, your last few hymns. */}
+        <p role="status" className="sr-only">
+          {target ? `${target.number}, ${primaryName(book, target)}` : digits}
+        </p>
+        <div className="my-1 flex h-[7rem] flex-col items-center justify-center text-center">
           {digits ? (
             <>
-              <span className="font-serif text-[3.1rem] font-semibold leading-none tracking-[-0.02em] tabular-nums text-paper-accent">
+              <span
+                aria-hidden
+                className="font-serif text-[3.1rem] font-semibold leading-none tracking-[-0.02em] tabular-nums text-paper-accent"
+              >
                 {digits}
-                {canGrow && <i aria-hidden className="digit-wait" />}
+                {canGrow && <i className="digit-wait" />}
               </span>
-              <span className="mt-2.5 line-clamp-1 max-w-full px-2 font-serif text-[1.05rem] italic text-paper-muted">
-                {target ? primaryName(book, target) : "\u00a0"}
+              <span
+                aria-hidden
+                className="mt-2.5 line-clamp-1 max-w-full px-2 font-serif text-[1.05rem] italic text-paper-muted"
+              >
+                {target ? primaryName(book, target) : " "}
               </span>
             </>
           ) : shownRecents.length > 0 ? (
-            <div className="flex w-full min-w-0 flex-col items-center gap-2">
-              <span className="text-label">Recent</span>
-              <div className="flex w-full gap-2">
-                {shownRecents.map((hymn) => (
-                  <button
-                    key={hymn.number}
-                    type="button"
-                    onClick={() => onGo(hymn.number)}
-                    className="press flex min-h-12 min-w-0 flex-1 items-baseline gap-1.5 rounded-2xl bg-paper-sunken px-3 py-2.5 text-left"
-                  >
-                    <span className="shrink-0 font-serif text-[1rem] font-semibold tabular-nums text-paper-accent">
-                      {hymn.number}
-                    </span>
-                    <span className="truncate font-serif text-[0.9rem] italic text-paper-muted">
-                      {primaryName(book, hymn)}
-                    </span>
-                  </button>
-                ))}
-              </div>
+            <div className="flex w-full justify-center gap-2">
+              {shownRecents.map((hymn) => (
+                <button
+                  key={hymn.number}
+                  type="button"
+                  onClick={() => onGo(hymn.number)}
+                  aria-label={`Hymn ${hymn.number}, ${primaryName(book, hymn)}`}
+                  className="press flex min-h-12 min-w-0 max-w-[12rem] flex-1 items-baseline gap-1.5 rounded-2xl px-3 py-2.5 text-left ring-1 ring-paper-rule"
+                >
+                  <span className="shrink-0 font-serif text-[1rem] font-semibold tabular-nums text-paper-accent">
+                    {hymn.number}
+                  </span>
+                  <span className="truncate font-serif text-[0.9rem] italic text-paper-muted">
+                    {primaryName(book, hymn)}
+                  </span>
+                </button>
+              ))}
             </div>
           ) : (
             <span aria-hidden className="font-serif text-[3.1rem] leading-none">
-              <i className="digit-wait" />
+              <i className="digit-wait digit-wait-idle" />
             </span>
           )}
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                tick();
-                press(key);
-              }}
-              disabled={isDead(key)}
-              className={keyClass(isDead(key))}
-            >
-              {key}
-            </button>
-          ))}
+        <div className="grid grid-cols-3 gap-2.5">
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(digitKey)}
 
+          {/* Delete and Go do something to the number rather than add to it,
+              so they don't look like digits: Delete is bare, Go is gold. */}
           <button
             type="button"
             onClick={() => {
@@ -157,22 +181,12 @@ export default function NumberPad({ seed = "", recents, onGo, onWordSearch, onCl
             }}
             disabled={!digits}
             aria-label="Delete"
-            className="press flex h-16 select-none items-center justify-center rounded-[20px] bg-paper-sunken text-paper-muted touch-manipulation disabled:opacity-30"
+            className={`${KEY} text-paper-muted disabled:opacity-25`}
           >
-            <Delete className="h-6 w-6" />
+            <Delete className="h-6 w-6" strokeWidth={1.75} />
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              tick();
-              press("0");
-            }}
-            disabled={isDead("0")}
-            className={keyClass(isDead("0"))}
-          >
-            0
-          </button>
+          {digitKey("0")}
 
           <button
             type="button"
@@ -182,22 +196,15 @@ export default function NumberPad({ seed = "", recents, onGo, onWordSearch, onCl
             }}
             disabled={!target}
             aria-label={target ? `Go to hymn ${target.number}` : "Type a hymn number first"}
-            className="press flex h-16 select-none items-center justify-center rounded-[20px] bg-paper-accent text-paper touch-manipulation disabled:bg-paper-sunken disabled:text-paper-faint/50"
+            className={`${KEY} transition-[background-color,color,box-shadow] ${
+              target
+                ? "bg-paper-accent text-paper shadow-[0_10px_22px_-12px_var(--accent)]"
+                : "bg-paper-key/45 text-paper-faint/45"
+            }`}
           >
             <ArrowRight className="h-6 w-6" strokeWidth={2.25} />
           </button>
         </div>
-
-        {/* Word search used to be an unlabelled magnifier key inside the grid —
-            the only way to reach it on a phone, and nothing said so. */}
-        <button
-          type="button"
-          onClick={onWordSearch}
-          className="press mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-[20px] border border-paper-rule font-sans text-[0.95rem] font-semibold text-paper-ink"
-        >
-          <Search className="h-4 w-4 text-paper-muted" />
-          Word search
-        </button>
       </div>
     </Overlay>
   );

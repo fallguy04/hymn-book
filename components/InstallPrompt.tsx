@@ -98,7 +98,11 @@ export function InstallCard({ eligible }: { eligible: boolean }) {
   );
 }
 
-/** The permanent way in, in Settings. Hidden once installed or where impossible. */
+/**
+ * The permanent way in, in Settings: a row like its neighbours, inside their
+ * list. Hidden once installed or where impossible. On an iPhone, where there
+ * is nothing to press, the row opens the two steps beneath it.
+ */
 export function InstallRow() {
   const { platform, installed, canPrompt } = useInstallState();
   const [showSteps, setShowSteps] = useState(false);
@@ -106,24 +110,21 @@ export function InstallRow() {
   if (installed || (!canPrompt && platform !== "ios")) return null;
 
   return (
-    <div className="space-y-2 rounded-2xl bg-paper-sunken p-4">
-      <p className="font-serif text-[1.05rem] text-paper-ink">Install this app</p>
-      {showSteps ? (
-        <IosSteps />
-      ) : (
-        <>
-          <p className="font-sans text-[0.85rem] leading-snug text-paper-muted">
-            Puts the hymnal on your home screen. It works with no signal.
-          </p>
-          <button
-            type="button"
-            onClick={() => (platform === "ios" ? setShowSteps(true) : void promptInstall())}
-            className="min-h-11 rounded-full bg-paper-accent px-5 font-sans text-sm font-semibold text-paper transition-transform active:scale-95"
-          >
-            {platform === "ios" ? "Show me how" : "Install"}
-          </button>
-        </>
+    <li>
+      <button
+        type="button"
+        onClick={() => (platform === "ios" ? setShowSteps((s) => !s) : void promptInstall())}
+        aria-expanded={platform === "ios" ? showSteps : undefined}
+        className="flex min-h-13 w-full items-center gap-3.5 rounded-2xl px-3 text-left transition-colors hover:bg-paper-sunken active:bg-paper-sunken"
+      >
+        <Download className="h-[1.15rem] w-[1.15rem] shrink-0 text-paper-faint" strokeWidth={1.75} />
+        <span className="min-w-0 flex-1 truncate font-serif text-[1.18rem] text-paper-ink">Install on this phone</span>
+      </button>
+      {showSteps && (
+        <div className="mx-3 mb-2 mt-1 rounded-2xl bg-paper-sunken px-4 py-3">
+          <IosSteps />
+        </div>
       )}
-    </div>
+    </li>
   );
 }

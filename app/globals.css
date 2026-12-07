@@ -11,6 +11,7 @@
   --color-paper: var(--surface);
   --color-paper-raised: var(--surface-raised);
   --color-paper-sunken: var(--surface-sunken);
+  --color-paper-key: var(--surface-key);
   --color-paper-ink: var(--ink);
   --color-paper-muted: var(--ink-muted);
   --color-paper-faint: var(--ink-faint);
@@ -28,6 +29,9 @@
   --surface: #fdfbf7;
   --surface-raised: #ffffff;
   --surface-sunken: #f2eee5;
+  /* A key on the number pad: a shade off the sheet, lifted toward the eye in
+     both themes (darker than paper by day, lighter by night). */
+  --surface-key: #f2eee5;
   --ink: #241f1a;
   --ink-muted: #5d564c;
   /* Dark enough to clear 4.5:1 on both paper (5.10) and sunken (4.55). The
@@ -71,6 +75,7 @@
   --surface: #16130f;
   --surface-raised: #201c17;
   --surface-sunken: #100e0b;
+  --surface-key: #262119;
   --ink: #ece4d6;
   --ink-muted: #a89e8d;
   /* 4.55:1 on paper, 4.74:1 on sunken. */
@@ -465,48 +470,52 @@ select {
   opacity: 0.85;
 }
 
+/* Alone on an empty pad it breathes, the way a caret waits for typing. */
+.digit-wait-idle {
+  margin-left: 0;
+  animation: digit-breathe 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes digit-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+
 /* ---------------------------------------------------------------------------
-   Floating chrome. The hymn fills the screen and scrolls beneath a frosted top
-   bar and a floating capsule at the foot; both tuck away while reading down a
-   long hymn. These say how much room each takes, for the text to clear.
+   Floating chrome. The hymn fills the screen, edge to edge, and scrolls
+   beneath a few frosted islands: the menu and the star and share in the top
+   corners, the capsule at the foot. These say how much room each takes, for
+   the text to clear.
    --------------------------------------------------------------------------- */
 #app-shell {
   --chrome-top: calc(env(safe-area-inset-top) + 3.5rem);
   --chrome-bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
 }
 
-.chrome {
-  transition:
-    transform 380ms var(--settle),
-    opacity 240ms ease;
-  will-change: transform;
-}
-.chrome-top-away {
-  transform: translateY(-100%);
-}
-.chrome-bottom-away {
-  transform: translateY(calc(100% + 0.75rem));
-  opacity: 0;
-}
-
-/* With the bar tucked away, a soft fade under the phone's status bar keeps
-   the clock legible over the words passing beneath it. */
-.status-veil {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(env(safe-area-inset-top) + 0.5rem);
-  background: linear-gradient(var(--surface) 60%, transparent);
-  pointer-events: none;
-  z-index: 15;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chrome {
-    transition: opacity 150ms ease;
-  }
-  .chrome-top-away,
-  .chrome-bottom-away {
-    transform: none;
-    opacity: 0;
-  }
+/* The words dissolve into the paper at the top and bottom of the screen
+   rather than being cut off by its edge — and at the top that keeps the
+   phone's clock clear of them, which a strip of paper colour used to do. */
+.reader-fade {
+  /* Gone by the middle of the corner buttons, whole by their foot. */
+  --fade-top-from: calc(env(safe-area-inset-top) + 1rem);
+  --fade-top-to: calc(env(safe-area-inset-top) + 3.5rem);
+  --fade-bottom: calc(env(safe-area-inset-bottom) + 1.75rem);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent var(--fade-top-from),
+    #000 var(--fade-top-to),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent var(--fade-top-from),
+    #000 var(--fade-top-to),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent
+  );
 }

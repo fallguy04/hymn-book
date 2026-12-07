@@ -7,7 +7,6 @@ import TextSearch from "@/components/TextSearch";
 import TopBar from "@/components/TopBar";
 import BottomBar from "@/components/BottomBar";
 import NavDrawer from "@/components/NavDrawer";
-import BookSheet from "@/components/BookSheet";
 import Sidebar from "@/components/Sidebar";
 import TuneSheet from "@/components/TuneSheet";
 import ShareSheet from "@/components/ShareSheet";
@@ -123,6 +122,8 @@ export default function App({ initial }: AppProps) {
   /** Which way the last page turn went, so the new page slides in from that side. */
   const [direction, setDirection] = useState(0);
   const [sidebarAt, setSidebarAt] = useState<{ path: string[]; nonce: number }>();
+  /** Whether the hymn's own number has scrolled up under the top corners. */
+  const [headingAway, setHeadingAway] = useState(false);
 
   /**
    * The layer over the page. "auto" — nothing chosen yet — is the keypad on a
@@ -154,10 +155,15 @@ export default function App({ initial }: AppProps) {
     if (closeLayer) close();
   };
 
-  /** Each book keeps your place, so crossing over lands where you left it. */
+  /**
+   * Each book keeps your place, so crossing over lands where you left it.
+   * Choosing the book you are already in just puts the menu away.
+   */
   const chooseBook = (id: string) => {
-    setDirection(0);
-    setHymnal(id);
+    if (id !== hymnal.id) {
+      setDirection(0);
+      setHymnal(id);
+    }
     close();
   };
 
@@ -276,20 +282,20 @@ export default function App({ initial }: AppProps) {
             current={hymn.number}
             openAt={sidebarAt}
             onSelect={(n, id) => goTo(n, id, false)}
-            onChooseBook={() => open({ id: "book" })}
+            onChooseBook={chooseBook}
           />
         )}
 
         <div className="relative min-w-0 flex-1">
-          <div aria-hidden className="status-veil" />
           <TopBar
             hymnal={hymnal}
             hymn={hymn}
+            condensed={headingAway}
             isFavorite={forBook(favorites, hymnal.id).includes(hymn.number)}
             onOpenMenu={() => open({ id: "menu" })}
-            onChooseBook={() => open({ id: "book" })}
             onToggleFavorite={() => toggleFavorite(hymnal.id, hymn.number)}
             onOpenShare={() => open({ id: "share" })}
+            onTop={() => document.getElementById("hymn-text")?.scrollTo({ top: 0, behavior: "smooth" })}
           />
 
           <main className="absolute inset-0">
@@ -298,6 +304,7 @@ export default function App({ initial }: AppProps) {
               hymn={hymn}
               direction={direction}
               note={note}
+              onHeadingAway={setHeadingAway}
               onNext={() => paginate(1)}
               onPrev={() => paginate(-1)}
               onOpenTunes={() => hymn.meter && open({ id: "tunes" })}
@@ -355,15 +362,7 @@ export default function App({ initial }: AppProps) {
             openPath={shown.menuPath}
             onClose={close}
             onSelect={(n, id) => goTo(n, id)}
-            onChooseBook={() => open({ id: "book" })}
-          />
-        )}
-
-        {shown?.id === "book" && (
-          <BookSheet
-            current={hymnal}
-            onChoose={(id) => (id === hymnal.id ? close() : chooseBook(id))}
-            onClose={close}
+            onChooseBook={chooseBook}
           />
         )}
 

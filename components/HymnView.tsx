@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronRight, Music } from "lucide-react";
 import { type Hymn, type Hymnal, isNumbered, lineIndent, lineText, sectionPath } from "@/lib/hymnals";
+import { bookName } from "@/lib/books";
 
 interface HymnViewProps {
   hymnal: Hymnal;
@@ -15,8 +16,8 @@ interface HymnViewProps {
   onPrev: () => void;
   onOpenTunes: () => void;
   onOpenSection: (path: string[]) => void;
-  /** Where the reader has scrolled to, for the floating bars to tuck away. */
-  onScroll?: (top: number, end: number) => void;
+  /** Whether the number (or a song's title) has scrolled up under the top corners. */
+  onHeadingAway: (away: boolean) => void;
 }
 
 const INDENT_CLASS = ["", "stanza-indent-1", "stanza-indent-2", "stanza-indent-3"];
@@ -69,10 +70,11 @@ export default function HymnView({
   onPrev,
   onOpenTunes,
   onOpenSection,
-  onScroll,
+  onHeadingAway,
 }: HymnViewProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const block = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const reduceMotion = useReducedMotion();
   const here = `${hymnal.id}:${hymn.number}`;
 
@@ -146,6 +148,37 @@ export default function HymnView({
   const path = useMemo(() => sectionPath(hymnal, hymn.number), [hymnal, hymn.number]);
 
   /**
+   * Tell the top corners when the heading has gone up beneath them, so the
+   * number can come back there, small. Watched rather than worked out on every
+   * scroll event: the line it crosses is the top of the text area, which the
+   * article's own top padding already measures.
+   */
+  const reportAway = useRef(onHeadingAway);
+  useEffect(() => {
+    reportAway.current = onHeadingAway;
+  });
+  useEffect(() => {
+    const root = scroller.current;
+    const target = heading.current;
+    if (!root || !target || typeof IntersectionObserver === "undefined") return;
+    const article = target.closest("article");
+    const below = article ? parseFloat(getComputedStyle(article).paddingTop) - 20 : 56;
+    const observer = new IntersectionObserver(
+      ([entry]) => reportAway.current(!entry.isIntersecting && entry.boundingClientRect.top < below),
+      { root, rootMargin: `-${Math.max(0, below)}px 0px 0px 0px` },
+    );
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+      reportAway.current(false);
+    };
+  }, [here]);
+
+  /** Above the title: where the hymn sits in the book, or, in a book with no
+      sections, the book itself. Either way a tap opens its contents there. */
+  const eyebrow = path.length > 0 ? path.join(" · ") : bookName(hymnal);
+
+  /**
    * Verse numbers count verses, not stanzas. A refrain printed between them is
    * not verse 2 — numbering it as one pushes every real verse after it up by
    * one, which is exactly the thing a song leader calling "verse three" needs
@@ -201,14 +234,11 @@ export default function HymnView({
        no section path and no metre there was nothing inside to tab to either. */
     <div
       ref={scroller}
-      onScroll={(e) => {
-        const el = e.currentTarget;
-        onScroll?.(el.scrollTop, el.scrollHeight - el.clientHeight);
-      }}
+      id="hymn-text"
       tabIndex={0}
       role="region"
       aria-label="Hymn text"
-      className="h-full w-full overflow-y-auto overscroll-contain no-scrollbar"
+      className="reader-fade h-full w-full overflow-y-auto overscroll-contain no-scrollbar"
     >
       {/*
         The new hymn simply replaces the old one and fades in. An exit
@@ -268,18 +298,18 @@ export default function HymnView({
           <header className="mb-10 text-center">
             {/* Opens Contents at this section. It used to look like a caption,
                 so almost nobody found it; the chevron says it goes somewhere. */}
-            {path.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onOpenSection(path)}
-                aria-label={`Open Contents at ${path.join(", ")}`}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 font-serif font-semibold uppercase tracking-[0.14em] text-paper-muted transition-colors hover:bg-paper-sunken hover:text-paper-accent"
-                style={{ fontSize: "calc(0.74rem * var(--type-scale))" }}
-              >
-                {path.join(" · ")}
-                <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => onOpenSection(path)}
+              aria-label={`Open Contents at ${path.length > 0 ? path.join(", ") : bookName(hymnal)}`}
+              className="inline-block min-h-11 max-w-full text-balance rounded-2xl px-3 py-3 font-serif font-semibold uppercase leading-snug tracking-[0.14em] text-paper-muted transition-colors hover:bg-paper-sunken hover:text-paper-accent"
+              style={{ fontSize: "calc(0.74rem * var(--type-scale))" }}
+            >
+              {/* The arrow rides on the last word, so a name that wraps keeps
+                  it beside the text rather than out at the edge. */}
+              {eyebrow}
+              <ChevronRight className="ml-1 inline h-3.5 w-3.5 -translate-y-px" />
+            </button>
 
             {/* The page's one large moment: the number people call out, in gold,
                 with the book's own heading for it beneath. A song in More Songs
@@ -287,6 +317,7 @@ export default function HymnView({
             {isNumbered(hymnal) ? (
               <>
                 <h1
+                  ref={heading}
                   className="mt-1 font-serif font-medium leading-none tabular-nums text-paper-accent"
                   style={{ fontSize: "calc(var(--type-base) * 3.4)" }}
                 >
@@ -303,7 +334,10 @@ export default function HymnView({
                 )}
               </>
             ) : (
-              <h1 className="text-balance font-serif text-[calc(var(--type-base)*1.6)] leading-tight text-paper-ink">
+              <h1
+                ref={heading}
+                className="mt-1 text-balance font-serif text-[calc(var(--type-base)*1.6)] leading-tight text-paper-ink"
+              >
                 {hymn.title}
               </h1>
             )}
@@ -393,9 +427,6 @@ export default function HymnView({
               );
             })}
           </div>
-
-          {/* Navigation lives in the fixed bottom bar; this just closes the text. */}
-          <div aria-hidden className="mx-auto mt-12 h-px w-16 bg-paper-rule" />
       </motion.article>
     </div>
   );
