@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { titleKey } from "@/lib/community";
 import { hasDatabase } from "@/lib/db";
+import { expandableHymnal } from "@/lib/hymnals";
 import { emailSongForReview } from "@/lib/notify";
 import { clientKey, rateLimit } from "@/lib/ratelimit";
 import { guessMeter, parsePastedSong, toStanzas } from "@/lib/song-text";
@@ -68,6 +70,16 @@ export async function POST(request: Request) {
   const requester = text(body.requester, MAX_NAME) || null;
 
   if (!title) return NextResponse.json({ error: "A song needs a title." }, { status: 400 });
+
+  // The book's own copy would hide this one (see notAlreadyIn), so saying so
+  // beats saving a song nobody would ever see.
+  const printed = expandableHymnal()?.hymns.find((h) => titleKey(h.title) === titleKey(title));
+  if (printed) {
+    return NextResponse.json(
+      { error: `More Songs already has “${printed.title}”. Search for it by title.` },
+      { status: 400 },
+    );
+  }
 
   const { blocks } = parsePastedSong(words);
   if (!blocks.some((b) => !b.refrain)) {

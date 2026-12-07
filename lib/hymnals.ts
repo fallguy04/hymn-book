@@ -1,6 +1,6 @@
 import brethren from "@/data/hymnals/brethren.json";
 import otherSongs from "@/data/hymnals/other-songs.json";
-import type { CommunitySong } from "./community";
+import { notAlreadyIn, type CommunitySong } from "./community";
 
 /**
  * A line of a stanza. Leading tab characters carry the indentation the printed
@@ -140,8 +140,10 @@ export function setAddedSongs(songs: CommunitySong[]): void {
   const built = BUILT.find(isExpandable);
   if (!built) return;
   const known = new Set(built.hymns.map((h) => h.number));
-  const extra: Hymn[] = songs
-    .filter((s) => !known.has(s.number) && s.stanzas.length > 0)
+  const extra: Hymn[] = notAlreadyIn(
+    songs.filter((s) => !known.has(s.number) && s.stanzas.length > 0),
+    built.hymns,
+  )
     .map((s) => ({
       number: s.number,
       title: s.title,
