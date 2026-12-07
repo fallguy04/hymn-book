@@ -496,26 +496,44 @@ select {
   --chrome-bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
 }
 
-/* The words dissolve into the paper at the top and bottom of the screen
-   rather than being cut off by its edge — and at the top that keeps the
-   phone's clock clear of them, which a strip of paper colour used to do. */
-.reader-fade {
-  /* Gone by the middle of the corner buttons, whole by their foot. */
-  --fade-top-from: calc(env(safe-area-inset-top) + 1rem);
-  --fade-top-to: calc(env(safe-area-inset-top) + 3.5rem);
-  --fade-bottom: calc(env(safe-area-inset-bottom) + 1.75rem);
-  -webkit-mask-image: linear-gradient(
+/* The scroll edges. The words run on up under the corner buttons and down
+   under the capsule, the way a page does under Safari's glass, instead of
+   fading out before they reach them. Only the last strip at each edge
+   softens them: blurred, and washed toward the paper the nearer the edge, so
+   the phone's clock and the controls stay legible over them. Over bare paper
+   — the top of a hymn, before anything has scrolled — the edges can't be
+   seen at all. */
+.scroll-edge {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 15;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  backdrop-filter: blur(8px) saturate(1.3);
+}
+
+.scroll-edge-top {
+  top: 0;
+  height: calc(env(safe-area-inset-top) + 3.25rem);
+  background: linear-gradient(
     to bottom,
-    transparent var(--fade-top-from),
-    #000 var(--fade-top-to),
-    #000 calc(100% - var(--fade-bottom)),
+    color-mix(in srgb, var(--surface) 85%, transparent),
+    color-mix(in srgb, var(--surface) 30%, transparent) 60%,
     transparent
   );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent var(--fade-top-from),
-    #000 var(--fade-top-to),
-    #000 calc(100% - var(--fade-bottom)),
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.scroll-edge-bottom {
+  bottom: 0;
+  height: calc(env(safe-area-inset-bottom) + 3.75rem);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--surface) 80%, transparent),
+    color-mix(in srgb, var(--surface) 25%, transparent) 60%,
     transparent
   );
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+  mask-image: linear-gradient(to top, #000 40%, transparent);
 }
