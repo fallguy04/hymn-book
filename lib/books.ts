@@ -22,17 +22,6 @@ export const itemNoun = (book: Hymnal): "hymn" | "song" => (isNumbered(book) ? "
 export const countLabel = (count: number, book: Hymnal): string =>
   `${count} ${itemNoun(book)}${count === 1 ? "" : "s"}`;
 
-/**
- * One sentence that says what the book is. The second book's name alone never
- * explained it — "Other" read as leftovers, and nothing on a phone said these
- * are the songs the congregation sings that the printed book doesn't carry.
- */
-const BLURBS: Record<string, string> = {
-  brethren: "The Old German Baptist Brethren Church hymnbook, 32nd edition, as published.",
-  "other-songs": "Songs we sing that aren't in the printed hymnal, like Amazing Grace and It Is Well.",
-};
-export const bookBlurb = (book: Hymnal): string => BLURBS[book.id] ?? book.subtitle;
-
 /** The editor's label without its closing full stop: "Eternity of God". */
 const cleanLabel = (title: string): string => title.trim().replace(/\.$/, "");
 

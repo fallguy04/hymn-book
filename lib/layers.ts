@@ -10,7 +10,7 @@ import { createContext, useCallback, useEffect, useRef, useState } from "react";
  * of them, so adding a layer meant six edits and forgetting one meant a digit
  * typed into an invisible keypad under a sheet. Now there is one value.
  */
-export type LayerId = "keypad" | "search" | "menu" | "book" | "tunes" | "share";
+export type LayerId = "keypad" | "search" | "menu" | "tunes" | "share";
 
 export interface Layer {
   id: LayerId;

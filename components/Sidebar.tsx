@@ -9,7 +9,7 @@ interface SidebarProps {
   /** Sections to open Contents at, and a count so the same label can ask twice. */
   openAt?: { path: string[]; nonce: number };
   onSelect: (number: number, hymnalId: string) => void;
-  onChooseBook: () => void;
+  onChooseBook: (hymnalId: string) => void;
 }
 
 /**

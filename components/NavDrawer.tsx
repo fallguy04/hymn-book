@@ -10,12 +10,12 @@ interface NavDrawerProps {
   openPath?: string[];
   onClose: () => void;
   onSelect: (number: number, hymnalId: string) => void;
-  onChooseBook: () => void;
+  onChooseBook: (hymnalId: string) => void;
 }
 
 /**
  * The menu on a phone: the same panels as the desktop sidebar, in a drawer
- * from the left. Swipe it back or tap beside it to close.
+ * from the left. Swipe it back, tap beside it, or use Back to close.
  *
  * Mounted only while open, so it always opens on the menu's first screen (or
  * straight onto Contents, from the label above a hymn).
@@ -27,7 +27,6 @@ export default function NavDrawer({ hymnal, current, openPath, onClose, onSelect
         hymnal={hymnal}
         current={current}
         openPath={openPath}
-        onClose={onClose}
         onSelect={onSelect}
         onChooseBook={onChooseBook}
       />

@@ -13,8 +13,6 @@ interface BottomBarProps {
   onPrev: () => void;
   onNext: () => void;
   onFind: () => void;
-  /** Tucked away while reading down a long hymn. */
-  away?: boolean;
 }
 
 /**
@@ -33,7 +31,6 @@ export default function BottomBar({
   onPrev,
   onNext,
   onFind,
-  away = false,
 }: BottomBarProps) {
   const numbered = isNumbered(hymnal);
   const noun = numbered ? "hymn" : "song";
@@ -43,10 +40,7 @@ export default function BottomBar({
     // A capsule floating above the home indicator, the hymn passing beneath
     // it, rather than a bar ruled off across the bottom of the screen.
     <nav
-      inert={away || undefined}
-      className={`chrome pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-3 ${
-        away ? "chrome-bottom-away" : ""
-      }`}
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-3"
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 0.625rem)" }}
     >
       <div className="pointer-events-auto grid h-14 w-full max-w-[26rem] grid-cols-[1fr_auto_1fr] items-center rounded-full bg-paper/80 px-1.5 shadow-[0_14px_36px_-14px_rgba(36,31,26,0.4)] ring-1 ring-paper-rule/80 backdrop-blur-xl backdrop-saturate-150">
