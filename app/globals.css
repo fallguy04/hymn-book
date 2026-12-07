@@ -11,6 +11,7 @@
   --color-paper: var(--surface);
   --color-paper-raised: var(--surface-raised);
   --color-paper-sunken: var(--surface-sunken);
+  --color-paper-key: var(--surface-key);
   --color-paper-ink: var(--ink);
   --color-paper-muted: var(--ink-muted);
   --color-paper-faint: var(--ink-faint);
@@ -28,6 +29,9 @@
   --surface: #fdfbf7;
   --surface-raised: #ffffff;
   --surface-sunken: #f2eee5;
+  /* A key on the number pad: a shade off the sheet, lifted toward the eye in
+     both themes (darker than paper by day, lighter by night). */
+  --surface-key: #f2eee5;
   --ink: #241f1a;
   --ink-muted: #5d564c;
   /* Dark enough to clear 4.5:1 on both paper (5.10) and sunken (4.55). The
@@ -71,6 +75,7 @@
   --surface: #16130f;
   --surface-raised: #201c17;
   --surface-sunken: #100e0b;
+  --surface-key: #262119;
   --ink: #ece4d6;
   --ink-muted: #a89e8d;
   /* 4.55:1 on paper, 4.74:1 on sunken. */
@@ -463,6 +468,21 @@ select {
   border-radius: 2px;
   background: var(--accent);
   opacity: 0.85;
+}
+
+/* Alone on an empty pad it breathes, the way a caret waits for typing. */
+.digit-wait-idle {
+  margin-left: 0;
+  animation: digit-breathe 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes digit-breathe {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.2;
+  }
 }
 
 /* ---------------------------------------------------------------------------
