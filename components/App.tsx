@@ -316,6 +316,8 @@ export default function App({ initial }: AppProps) {
             />
             <InstallCard eligible={hydrated && shown === null && (launches >= 2 || arrival !== null)} />
           </main>
+          <div aria-hidden className="scroll-edge scroll-edge-top" />
+          <div aria-hidden className="scroll-edge scroll-edge-bottom" />
 
           {/* Both bars stay put while reading: tucking them away and bringing
               them back was more movement than it was worth. */}

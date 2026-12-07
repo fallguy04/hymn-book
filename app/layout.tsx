@@ -74,6 +74,10 @@ const THEME_SCRIPT = `
     var dark = theme === "dark" || (theme === "system" &&
       window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
+    // The phone's status bar too, as far as the tags are in place yet
+    // (ThemeSync finishes the job).
+    var bar = dark ? "#16130f" : "#fdfbf7";
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = bar; });
     // Installed-app launches get the curtain; browser tabs do not. Decided
     // here, before first paint, so neither audience sees the other's frame.
     if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {

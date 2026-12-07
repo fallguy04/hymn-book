@@ -238,7 +238,7 @@ export default function HymnView({
       tabIndex={0}
       role="region"
       aria-label="Hymn text"
-      className="reader-fade h-full w-full overflow-y-auto overscroll-contain no-scrollbar"
+      className="h-full w-full overflow-y-auto overscroll-contain no-scrollbar"
     >
       {/*
         The new hymn simply replaces the old one and fades in. An exit

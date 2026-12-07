@@ -59,10 +59,11 @@ export default function BottomBar({
         <button
           type="button"
           onClick={onFind}
+          aria-label="Find a hymn"
           className="press flex min-h-11 items-center gap-2 justify-self-center rounded-full bg-paper-accent px-5 font-sans text-sm font-semibold text-paper"
         >
           <Search className="h-4 w-4 text-paper/70" />
-          Find a hymn
+          Find
           {shortcut && (
             <kbd className="ml-1 rounded border border-paper/25 px-1.5 py-0.5 font-sans text-[0.65rem] text-paper/70">
               {shortcut}
