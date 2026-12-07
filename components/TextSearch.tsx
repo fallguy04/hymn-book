@@ -309,7 +309,7 @@ export default function TextSearch({ current, onSelect, onNumberPad, onClose }: 
             open, and a row that looks tappable and does nothing is worse than
             one that plainly says why. */}
         {pending.length > 0 && (
-          <section className="mt-2 border-t border-paper-rule pt-3">
+          <section className="mt-5">
             <p className="text-label mb-1.5 px-3">Known, but not printable yet</p>
             <ul>
               {pending.map((song) => (

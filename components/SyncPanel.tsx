@@ -143,7 +143,7 @@ export default function SyncPanel() {
               {copied ? "Copied" : "Copy"}
             </button>
             <p className="mt-2 font-sans text-[0.85rem] leading-relaxed text-paper-muted">
-              Type this on the other device before {untilLabel(code.expiresAt, now)}.
+              Good until {untilLabel(code.expiresAt, now)}
             </p>
           </div>
         ) : (
@@ -158,9 +158,7 @@ export default function SyncPanel() {
           </button>
         )}
         {nothingToSend && (
-          <p className="font-sans text-[0.85rem] leading-relaxed text-paper-muted">
-            Nothing to carry yet. Star a hymn first.
-          </p>
+          <p className="text-center font-serif text-[0.95rem] italic text-paper-faint">Nothing starred yet</p>
         )}
         {giveError && (
           <p role="alert" className="rounded-xl bg-paper-accent/15 px-3 py-2.5 font-sans text-[0.85rem] text-paper-ink">
@@ -169,7 +167,7 @@ export default function SyncPanel() {
         )}
       </section>
 
-      <section className="space-y-3 border-t border-paper-rule pt-6">
+      <section className="space-y-3 pt-2">
         <h3 className="font-serif text-[1.2rem] text-paper-ink">Have a code?</h3>
         <label htmlFor="sync-code" className="sr-only">
           Code from the other device

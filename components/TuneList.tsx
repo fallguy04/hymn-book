@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Plus, X } from "lucide-react";
+import { Music, Plus, X } from "lucide-react";
 import { type SavedTune, useHymnalStore } from "@/store/useHymnalStore";
 
 /**
@@ -158,12 +158,20 @@ export default function TuneList() {
 
   const meters = [...new Set(tunes.map((t) => t.meter))].sort((a, b) => a.localeCompare(b));
 
+  // The meter button itself, drawn as it appears under every title, is the
+  // way in; a paragraph used to describe it.
   if (meters.length === 0 && !removed) {
     return (
-      <p className="px-6 py-10 text-center font-serif italic leading-relaxed text-paper-faint">
-        Under each hymn&rsquo;s title is its meter, like C.M. Tap it to start a list of tunes that
-        fit, and they collect here.
-      </p>
+      <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
+        <span
+          aria-hidden
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-paper-rule px-3 font-sans text-[0.8rem] text-paper-muted"
+        >
+          <Music className="h-3.5 w-3.5" />
+          C.M.
+        </span>
+        <p className="font-serif text-[1.05rem] italic text-paper-faint">Tap a hymn&rsquo;s meter to note its tunes</p>
+      </div>
     );
   }
 

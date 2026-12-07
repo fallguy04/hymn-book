@@ -78,11 +78,13 @@ export default function AuthorIndex({ hymnal, current, onSelect }: AuthorIndexPr
         })}
       </ul>
 
+      {/* The printed hymnal names no authors, so in that book every name here
+          came from research — which it says, once, in a line. */}
       {unattributed > 0 && (
-        <p className="px-4 pt-4 font-sans text-[0.8rem] leading-relaxed text-paper-faint">
+        <p className="px-4 pt-5 text-center font-serif text-[0.95rem] italic text-paper-faint">
           {isNumbered(hymnal)
-            ? `The printed hymnal names no authors. These come from outside research, and only well-documented ones are listed; ${unattributed} of ${hymnal.hymns.length} hymns are not yet attributed.`
-            : `${unattributed} of ${hymnal.hymns.length} ${noun}s have no known author.`}
+            ? `Researched, not printed · ${unattributed} of ${hymnal.hymns.length} unknown`
+            : `${unattributed} of ${hymnal.hymns.length} unknown`}
         </p>
       )}
     </div>
