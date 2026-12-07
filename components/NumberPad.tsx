@@ -113,11 +113,10 @@ export default function NumberPad({ seed = "", recents, onGo, onWordSearch, onCl
         <button
           type="button"
           onClick={onWordSearch}
-          aria-label="Word search"
           className="press flex min-h-12 w-full items-center gap-2.5 rounded-full bg-paper-sunken px-4 text-left"
         >
           <Search className="h-[1.1rem] w-[1.1rem] shrink-0 text-paper-faint" />
-          <span className="font-serif text-[1.08rem] text-paper-faint">Search words</span>
+          <span className="font-serif text-[1.08rem] text-paper-faint">Word search</span>
         </button>
 
         {/* What you are about to open: the number large in gold, the hymn's
