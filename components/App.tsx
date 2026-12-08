@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotionValue } from "framer-motion";
 import HymnView from "@/components/HymnView";
 import NumberPad from "@/components/NumberPad";
 import TextSearch from "@/components/TextSearch";
@@ -13,7 +14,16 @@ import ShareSheet from "@/components/ShareSheet";
 import ThemeSync from "@/components/ThemeSync";
 import LaunchCurtain from "@/components/LaunchCurtain";
 import { InstallCard } from "@/components/InstallPrompt";
-import { firstHymn, getDefaultHymnal, getHymn, getHymnal, isExpandable, isNumbered, setAddedSongs } from "@/lib/hymnals";
+import {
+  firstHymn,
+  getDefaultHymnal,
+  getHymn,
+  getHymnal,
+  isExpandable,
+  isNumbered,
+  sectionPath,
+  setAddedSongs,
+} from "@/lib/hymnals";
 import { isCommunityNumber } from "@/lib/community";
 import { useBooks } from "@/lib/useBooks";
 import { hymnHeading, parseHymnPath, primaryName } from "@/lib/books";
@@ -122,8 +132,8 @@ export default function App({ initial }: AppProps) {
   /** Which way the last page turn went, so the new page slides in from that side. */
   const [direction, setDirection] = useState(0);
   const [sidebarAt, setSidebarAt] = useState<{ path: string[]; nonce: number }>();
-  /** Whether the hymn's own number has scrolled up under the top corners. */
-  const [headingAway, setHeadingAway] = useState(false);
+  /** How far the hymn's heading has risen into the top bar: 0 on the page, 1 in the pill. */
+  const collapse = useMotionValue(0);
 
   /**
    * The layer over the page. "auto" — nothing chosen yet — is the keypad on a
@@ -290,9 +300,15 @@ export default function App({ initial }: AppProps) {
           <TopBar
             hymnal={hymnal}
             hymn={hymn}
-            condensed={headingAway}
+            path={sectionPath(hymnal, hymn.number)}
+            collapse={collapse}
             isFavorite={forBook(favorites, hymnal.id).includes(hymn.number)}
             onOpenMenu={() => open({ id: "menu" })}
+            onOpenSection={(path) =>
+              isDesktop
+                ? setSidebarAt((s) => ({ path, nonce: (s?.nonce ?? 0) + 1 }))
+                : open({ id: "menu", menuPath: path })
+            }
             onToggleFavorite={() => toggleFavorite(hymnal.id, hymn.number)}
             onOpenShare={() => open({ id: "share" })}
             onTop={() => document.getElementById("hymn-text")?.scrollTo({ top: 0, behavior: "smooth" })}
@@ -304,15 +320,10 @@ export default function App({ initial }: AppProps) {
               hymn={hymn}
               direction={direction}
               note={note}
-              onHeadingAway={setHeadingAway}
+              collapse={collapse}
               onNext={() => paginate(1)}
               onPrev={() => paginate(-1)}
               onOpenTunes={() => hymn.meter && open({ id: "tunes" })}
-              onOpenSection={(path) =>
-                isDesktop
-                  ? setSidebarAt((s) => ({ path, nonce: (s?.nonce ?? 0) + 1 }))
-                  : open({ id: "menu", menuPath: path })
-              }
             />
             <InstallCard eligible={hydrated && shown === null && (launches >= 2 || arrival !== null)} />
           </main>
