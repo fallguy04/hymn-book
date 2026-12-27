@@ -174,7 +174,7 @@ file says so too.
 | Song | Author | Year | State |
 |---|---|---|---|
 | Jesus Paid It All | Elvina M. Hall | 1865 | complete draft |
-| Low in the Grave He Lay | Robert Lowry | 1874 | complete draft |
+| Low in the Grave He Lay | Robert Lowry | 1874 | **checked 27 Dec 2026** against hymnary.org; matches |
 | Who Is on the Lord's Side? | Frances R. Havergal | 1877 | complete draft |
 | Count Your Blessings | Johnson Oatman, Jr. | 1897 | complete draft |
 | Walking in Sunlight | Henry J. Zelley | 1899 | complete draft |
@@ -375,6 +375,42 @@ else changes.
 **When one of the unknowns is identified:** either add the writer and year and
 set `status` to `copyright`, or — if it turns out to be public domain — write
 the song file and delete the entry.
+
+## 2e. Christmas and Easter (December 2026)
+
+Added in one batch rather than one suggestion at a time, after the app's
+suggestion box asked for *O Come, All Ye Faithful* on Christmas Day. Every text
+is public domain (first published 1925 or earlier) and was checked line by line
+against hymnary.org on 27 December 2026; each file's `Source:` line names the
+printing it was compared with and any wording choice made.
+
+Already in *A Collection of Hymns*, so not added: **Joy to the World** (#165),
+**Hark! the Herald Angels Sing** (#141), **While Shepherds Watched** (#142).
+*Low in the Grave He Lay* was already in More Songs; it was checked and its
+"needs proofreading" note removed.
+
+**Christmas (16):** O Come, All Ye Faithful · God Rest Ye Merry, Gentlemen ·
+Silent Night · O Little Town of Bethlehem · Away in a Manger · The First Noel ·
+It Came upon the Midnight Clear · Angels We Have Heard on High · Angels from the
+Realms of Glory · What Child Is This? · Go, Tell It on the Mountain · I Heard the
+Bells on Christmas Day · O Come, O Come, Emmanuel · We Three Kings · Good
+Christian Men, Rejoice · Thou Didst Leave Thy Throne
+
+**Easter and Holy Week (8):** Christ the Lord Is Risen Today · Thine Be the
+Glory · The Strife Is O'er · One Day · All Glory, Laud and Honor · Hosanna, Loud
+Hosanna · There Is a Green Hill Far Away · Were You There
+
+Choices worth knowing:
+
+- Where a modern hymnal reworded a text (the 1989 Methodist and 2013 Psalter
+  revisions especially), the older wording is kept.
+- *Angels We Have Heard on High* leaves out the stanza that calls on Mary and
+  Joseph, as many Protestant hymnals do.
+- *Were You There* has the five stanzas of its 1907 printing. The resurrection
+  stanza some books add is later and is left out.
+- *Thine Be the Glory*: Hoyle's translation was first published in 1925. Some
+  hymnals still print a World Student Christian Federation notice; a 1925 US
+  publication is public domain.
 
 ---
 

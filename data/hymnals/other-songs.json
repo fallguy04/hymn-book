@@ -13,21 +13,31 @@
         20,
         21,
         47,
+        54,
         2,
         3,
+        55,
+        56,
+        57,
         22,
         23,
         24,
         25,
+        58,
         4,
         5,
         6,
         48,
         26,
         49,
+        59,
+        60,
+        61,
         7,
         27,
+        62,
         8,
+        63,
         28,
         9,
         10,
@@ -35,6 +45,7 @@
         11,
         53,
         29,
+        64,
         30,
         31,
         12,
@@ -46,20 +57,33 @@
         33,
         45,
         34,
+        65,
+        66,
+        67,
         35,
         43,
+        68,
         15,
         52,
         36,
         46,
         37,
+        69,
         16,
         38,
         39,
+        70,
         17,
         40,
+        71,
+        72,
+        73,
+        74,
         41,
         18,
+        75,
+        76,
+        77,
         42,
         19
       ],
@@ -212,6 +236,54 @@
       ]
     },
     {
+      "number": 54,
+      "title": "All Glory, Laud and Honor",
+      "meter": "7.6.7.6.D.",
+      "author": "Theodulph of Orleans; tr. John M. Neale",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "All glory, laud and honor",
+          "\tTo Thee, Redeemer, King,",
+          "To whom the lips of children",
+          "\tMade sweet hosannas ring."
+        ],
+        [
+          "Thou art the King of Israel,",
+          "\tThou David's royal Son,",
+          "Who in the Lord's name comest,",
+          "\tThe King and blessed One."
+        ],
+        [
+          "The company of angels",
+          "\tAre praising Thee on high,",
+          "And mortal men and all things",
+          "\tCreated make reply."
+        ],
+        [
+          "The people of the Hebrews",
+          "\tWith palms before Thee went;",
+          "Our praise and prayer and anthems",
+          "\tBefore Thee we present."
+        ],
+        [
+          "To Thee, before Thy passion,",
+          "\tThey sang their hymns of praise;",
+          "To Thee, now high exalted,",
+          "\tOur melody we raise."
+        ],
+        [
+          "Thou didst accept their praises;",
+          "\tAccept the prayers we bring,",
+          "Who in all good delightest,",
+          "\tThou good and gracious King."
+        ]
+      ],
+      "refrains": [
+        0
+      ]
+    },
+    {
       "number": 2,
       "title": "Amazing Grace",
       "meter": "C.M.",
@@ -310,6 +382,113 @@
           "\tAnd clothed in righteousness divine,",
           "Bold I approach th'eternal throne,",
           "And claim the crown, through Christ my own."
+        ]
+      ]
+    },
+    {
+      "number": 55,
+      "title": "Angels from the Realms of Glory",
+      "meter": "8.7.8.7.8.7.",
+      "author": "James Montgomery",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Angels, from the realms of glory,",
+          "\tWing your flight o'er all the earth;",
+          "Ye who sang creation's story,",
+          "\tNow proclaim Messiah's birth:"
+        ],
+        [
+          "Come and worship, come and worship,",
+          "\tWorship Christ, the newborn King."
+        ],
+        [
+          "Shepherds, in the field abiding,",
+          "\tWatching o'er your flocks by night,",
+          "God with man is now residing;",
+          "\tYonder shines the infant Light:"
+        ],
+        [
+          "Sages, leave your contemplations,",
+          "\tBrighter visions beam afar;",
+          "Seek the great Desire of nations;",
+          "\tYe have seen His natal star:"
+        ],
+        [
+          "Saints, before the altar bending,",
+          "\tWatching long in hope and fear,",
+          "Suddenly the Lord, descending,",
+          "\tIn His temple shall appear:"
+        ],
+        [
+          "Sinners, wrung with true repentance,",
+          "\tDoomed for guilt to endless pains,",
+          "Justice now revokes the sentence,",
+          "\tMercy calls you; break your chains:"
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 56,
+      "title": "Angels We Have Heard on High",
+      "meter": "7.7.7.7. with refrain",
+      "author": "French carol; tr. James Chadwick",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Angels we have heard on high",
+          "Sweetly singing o'er the plains,",
+          "And the mountains in reply",
+          "Echoing their joyous strains."
+        ],
+        [
+          "Gloria in excelsis Deo!",
+          "Gloria in excelsis Deo!"
+        ],
+        [
+          "Shepherds, why this jubilee?",
+          "Why your joyous strains prolong?",
+          "What the gladsome tidings be",
+          "Which inspire your heav'nly song?"
+        ],
+        [
+          "Come to Bethlehem and see",
+          "Him whose birth the angels sing;",
+          "Come, adore on bended knee",
+          "Christ the Lord, the newborn King."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 57,
+      "title": "Away in a Manger",
+      "meter": "11.11.11.11.",
+      "author": "Anonymous; stanza 3 attributed to John T. McFarland",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Away in a manger, no crib for a bed,",
+          "The little Lord Jesus laid down His sweet head;",
+          "The stars in the sky looked down where He lay,",
+          "The little Lord Jesus asleep on the hay."
+        ],
+        [
+          "The cattle are lowing, the Baby awakes,",
+          "But little Lord Jesus no crying He makes.",
+          "I love Thee, Lord Jesus! Look down from the sky,",
+          "And stay by my cradle till morning is nigh."
+        ],
+        [
+          "Be near me, Lord Jesus; I ask Thee to stay",
+          "Close by me forever, and love me, I pray;",
+          "Bless all the dear children in Thy tender care,",
+          "And fit us for heaven, to live with Thee there."
         ]
       ]
     },
@@ -485,6 +664,39 @@
           "Our courage by the way;",
           "While each in expectation lives,",
           "\tAnd longs to see the day."
+        ]
+      ]
+    },
+    {
+      "number": 58,
+      "title": "Christ the Lord Is Risen Today",
+      "meter": "7.7.7.7. with alleluias",
+      "author": "Charles Wesley",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "\"Christ the Lord is ris'n today,\" Alleluia!",
+          "Sons of men and angels say: Alleluia!",
+          "Raise your joys and triumphs high, Alleluia!",
+          "Sing, ye heav'ns, and earth, reply: Alleluia!"
+        ],
+        [
+          "Love's redeeming work is done, Alleluia!",
+          "Fought the fight, the battle won: Alleluia!",
+          "Death in vain forbids Him rise, Alleluia!",
+          "Christ has opened paradise, Alleluia!"
+        ],
+        [
+          "Lives again our glorious King, Alleluia!",
+          "Where, O death, is now thy sting? Alleluia!",
+          "Once He died our souls to save, Alleluia!",
+          "Where's thy victory, boasting grave? Alleluia!"
+        ],
+        [
+          "Soar we now where Christ has led, Alleluia!",
+          "Foll'wing our exalted Head, Alleluia!",
+          "Made like Him, like Him we rise, Alleluia!",
+          "Ours the cross, the grave, the skies, Alleluia!"
         ]
       ]
     },
@@ -761,6 +973,141 @@
       ]
     },
     {
+      "number": 59,
+      "title": "Go, Tell It on the Mountain",
+      "meter": "7.6.7.6. with refrain",
+      "author": "African American spiritual; verses by John W. Work, Jr.",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Go, tell it on the mountain,",
+          "\tOver the hills and everywhere;",
+          "Go, tell it on the mountain",
+          "\tThat Jesus Christ is born."
+        ],
+        [
+          "While shepherds kept their watching",
+          "\tO'er silent flocks by night,",
+          "Behold, throughout the heavens",
+          "\tThere shone a holy light."
+        ],
+        [
+          "The shepherds feared and trembled",
+          "\tWhen lo! above the earth",
+          "Rang out the angel chorus",
+          "\tThat hailed our Savior's birth."
+        ],
+        [
+          "Down in a lowly manger",
+          "\tThe humble Christ was born,",
+          "And God sent us salvation",
+          "\tThat blessed Christmas morn."
+        ]
+      ],
+      "refrains": [
+        0
+      ]
+    },
+    {
+      "number": 60,
+      "title": "God Rest Ye Merry, Gentlemen",
+      "meter": "8.6.8.6.8.6. with refrain",
+      "author": "Traditional English carol",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "God rest ye merry, gentlemen,",
+          "\tLet nothing you dismay,",
+          "Remember Christ our Savior",
+          "\tWas born on Christmas Day,",
+          "To save us all from Satan's pow'r",
+          "\tWhen we were gone astray;"
+        ],
+        [
+          "O tidings of comfort and joy,",
+          "\tComfort and joy,",
+          "O tidings of comfort and joy."
+        ],
+        [
+          "From God our heav'nly Father",
+          "\tA blessed angel came,",
+          "And unto certain shepherds",
+          "\tBrought tidings of the same,",
+          "How that in Bethlehem was born",
+          "\tThe Son of God by name;"
+        ],
+        [
+          "\"Fear not,\" then said the angel,",
+          "\t\"Let nothing you affright,",
+          "This day is born a Savior",
+          "\tOf a pure virgin bright,",
+          "To free all those who trust in Him",
+          "\tFrom Satan's pow'r and might.\""
+        ],
+        [
+          "The shepherds at those tidings",
+          "\tRejoiced much in mind,",
+          "And left their flocks a-feeding",
+          "\tIn tempest, storm, and wind,",
+          "And went to Bethlehem straightway",
+          "\tThis blessed Babe to find;"
+        ],
+        [
+          "Now to the Lord sing praises,",
+          "\tAll you within this place,",
+          "And with true love and brotherhood",
+          "\tEach other now embrace;",
+          "This holy tide of Christmas",
+          "\tAll other doth deface."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 61,
+      "title": "Good Christian Men, Rejoice",
+      "meter": "Irregular",
+      "author": "Latin and German carol; tr. John M. Neale",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Good Christian men, rejoice",
+          "With heart and soul and voice;",
+          "Give ye heed to what we say:",
+          "\tNews! News!",
+          "Jesus Christ is born today!",
+          "Ox and ass before Him bow,",
+          "And He is in the manger now.",
+          "\tChrist is born today!",
+          "\tChrist is born today!"
+        ],
+        [
+          "Good Christian men, rejoice",
+          "With heart and soul and voice;",
+          "Now ye hear of endless bliss:",
+          "\tJoy! Joy!",
+          "Jesus Christ was born for this!",
+          "He hath oped the heav'nly door,",
+          "And man is blessed evermore.",
+          "\tChrist was born for this!",
+          "\tChrist was born for this!"
+        ],
+        [
+          "Good Christian men, rejoice",
+          "With heart and soul and voice;",
+          "Now ye need not fear the grave:",
+          "\tPeace! Peace!",
+          "Jesus Christ was born to save!",
+          "Calls you one and calls you all",
+          "To gain His everlasting hall.",
+          "\tChrist was born to save!",
+          "\tChrist was born to save!"
+        ]
+      ]
+    },
+    {
       "number": 7,
       "title": "He Bore It All",
       "meter": "Irregular with refrain",
@@ -818,6 +1165,45 @@
       ]
     },
     {
+      "number": 62,
+      "title": "Hosanna, Loud Hosanna",
+      "meter": "7.6.7.6.D.",
+      "author": "Jeannette Threlfall",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Hosanna, loud hosanna,",
+          "\tThe little children sang;",
+          "Through pillared court and temple",
+          "\tThe lovely anthem rang;",
+          "To Jesus, who had blessed them",
+          "\tClose folded to His breast,",
+          "The children sang their praises,",
+          "\tThe simplest and the best."
+        ],
+        [
+          "From Olivet they followed",
+          "\tMid an exultant crowd,",
+          "The victor palm branch waving,",
+          "\tAnd chanting clear and loud;",
+          "The Lord of men and angels",
+          "\tRode on in lowly state,",
+          "Nor scorned that little children",
+          "\tShould on His bidding wait."
+        ],
+        [
+          "\"Hosanna in the highest!\"",
+          "\tThat ancient song we sing,",
+          "For Christ is our Redeemer,",
+          "\tThe Lord of heav'n our King.",
+          "O may we ever praise Him",
+          "\tWith heart and life and voice,",
+          "And in His blissful presence",
+          "\tEternally rejoice!"
+        ]
+      ]
+    },
+    {
       "number": 8,
       "title": "I Have Decided to Follow Jesus",
       "meter": "Irregular",
@@ -847,6 +1233,50 @@
           "Will you decide now to follow Jesus?",
           "Will you decide now to follow Jesus?",
           "No turning back, no turning back."
+        ]
+      ]
+    },
+    {
+      "number": 63,
+      "title": "I Heard the Bells on Christmas Day",
+      "meter": "L.M. with refrain line",
+      "author": "Henry W. Longfellow",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "I heard the bells on Christmas Day",
+          "Their old, familiar carols play,",
+          "\tAnd wild and sweet",
+          "\tThe words repeat",
+          "Of peace on earth, good will to men!"
+        ],
+        [
+          "And thought how, as the day had come,",
+          "The belfries of all Christendom",
+          "\tHad rolled along",
+          "\tThe unbroken song",
+          "Of peace on earth, good will to men!"
+        ],
+        [
+          "Till ringing, singing on its way,",
+          "The world revolved from night to day,",
+          "\tA voice, a chime,",
+          "\tA chant sublime",
+          "Of peace on earth, good will to men!"
+        ],
+        [
+          "And in despair I bowed my head;",
+          "\"There is no peace on earth,\" I said;",
+          "\t\"For hate is strong,",
+          "\tAnd mocks the song",
+          "Of peace on earth, good will to men!\""
+        ],
+        [
+          "Then pealed the bells more loud and deep:",
+          "\"God is not dead, nor doth He sleep;",
+          "\tThe wrong shall fail,",
+          "\tThe right prevail,",
+          "With peace on earth, good will to men.\""
         ]
       ]
     },
@@ -1118,6 +1548,65 @@
           "'Tis only the splendor of light hideth Thee,",
           "And so let Thy glory, almighty, impart,",
           "Through Christ in His story, Thy Christ to the heart."
+        ]
+      ]
+    },
+    {
+      "number": 64,
+      "title": "It Came upon the Midnight Clear",
+      "meter": "C.M.D.",
+      "author": "Edmund H. Sears",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "It came upon the midnight clear,",
+          "\tThat glorious song of old,",
+          "From angels bending near the earth",
+          "\tTo touch their harps of gold:",
+          "\"Peace on the earth, good will to men,",
+          "\tFrom heav'n's all-gracious King!\"",
+          "The world in solemn stillness lay",
+          "\tTo hear the angels sing."
+        ],
+        [
+          "Still through the cloven skies they come,",
+          "\tWith peaceful wings unfurled,",
+          "And still their heav'nly music floats",
+          "\tO'er all the weary world;",
+          "Above its sad and lowly plains",
+          "\tThey bend on hov'ring wing,",
+          "And ever o'er its Babel sounds",
+          "\tThe blessed angels sing."
+        ],
+        [
+          "Yet with the woes of sin and strife",
+          "\tThe world has suffered long;",
+          "Beneath the angel-strain have rolled",
+          "\tTwo thousand years of wrong;",
+          "And man, at war with man, hears not",
+          "\tThe love-song which they bring:",
+          "O hush the noise, ye men of strife,",
+          "\tAnd hear the angels sing!"
+        ],
+        [
+          "And ye, beneath life's crushing load,",
+          "\tWhose forms are bending low,",
+          "Who toil along the climbing way",
+          "\tWith painful steps and slow,",
+          "Look now! for glad and golden hours",
+          "\tCome swiftly on the wing:",
+          "O rest beside the weary road,",
+          "\tAnd hear the angels sing!"
+        ],
+        [
+          "For lo, the days are hast'ning on,",
+          "\tBy prophet bards foretold,",
+          "When with the ever-circling years",
+          "\tComes round the age of gold;",
+          "When peace shall over all the earth",
+          "\tIts ancient splendors fling,",
+          "And the whole world give back the song",
+          "\tWhich now the angels sing."
         ]
       ]
     },
@@ -1562,6 +2051,151 @@
       ]
     },
     {
+      "number": 65,
+      "title": "O Come, All Ye Faithful",
+      "meter": "Irregular with refrain",
+      "author": "Latin, attributed to John F. Wade; tr. Frederick Oakeley",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "O come, all ye faithful,",
+          "\tJoyful and triumphant,",
+          "O come ye, O come ye",
+          "\tTo Bethlehem;",
+          "Come and behold Him,",
+          "\tBorn the King of angels;"
+        ],
+        [
+          "O come, let us adore Him,",
+          "O come, let us adore Him,",
+          "O come, let us adore Him,",
+          "\tChrist the Lord."
+        ],
+        [
+          "God of God,",
+          "\tLight of Light,",
+          "Lo, He abhors not",
+          "\tThe Virgin's womb;",
+          "Very God,",
+          "\tBegotten, not created;"
+        ],
+        [
+          "Sing, choirs of angels,",
+          "\tSing in exultation,",
+          "Sing, all ye citizens",
+          "\tOf heav'n above!",
+          "Glory to God,",
+          "\tAll glory in the highest;"
+        ],
+        [
+          "Yea, Lord, we greet Thee,",
+          "\tBorn this happy morning;",
+          "Jesus, to Thee",
+          "\tBe all glory giv'n;",
+          "Word of the Father,",
+          "\tNow in flesh appearing;"
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 66,
+      "title": "O Come, O Come, Emmanuel",
+      "meter": "L.M. with refrain",
+      "author": "Latin; tr. John M. Neale",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "O come, O come, Emmanuel,",
+          "And ransom captive Israel,",
+          "That mourns in lonely exile here",
+          "Until the Son of God appear."
+        ],
+        [
+          "Rejoice! Rejoice! Emmanuel",
+          "Shall come to thee, O Israel."
+        ],
+        [
+          "O come, Thou Rod of Jesse, free",
+          "Thine own from Satan's tyranny;",
+          "From depths of hell Thy people save,",
+          "And give them victory o'er the grave."
+        ],
+        [
+          "O come, Thou Dayspring, come and cheer",
+          "Our spirits by Thine advent here;",
+          "Disperse the gloomy clouds of night,",
+          "And death's dark shadows put to flight."
+        ],
+        [
+          "O come, Thou Key of David, come,",
+          "And open wide our heav'nly home;",
+          "Make safe the way that leads on high,",
+          "And close the path to misery."
+        ],
+        [
+          "O come, O come, Thou Lord of might,",
+          "Who to Thy tribes, on Sinai's height,",
+          "In ancient times didst give the law",
+          "In cloud and majesty and awe."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 67,
+      "title": "O Little Town of Bethlehem",
+      "meter": "8.6.8.6.7.6.8.6.",
+      "author": "Phillips Brooks",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "O little town of Bethlehem,",
+          "\tHow still we see thee lie!",
+          "Above thy deep and dreamless sleep",
+          "\tThe silent stars go by;",
+          "Yet in thy dark streets shineth",
+          "\tThe everlasting Light;",
+          "The hopes and fears of all the years",
+          "\tAre met in thee tonight."
+        ],
+        [
+          "For Christ is born of Mary,",
+          "\tAnd gathered all above,",
+          "While mortals sleep, the angels keep",
+          "\tTheir watch of wondering love.",
+          "O morning stars, together",
+          "\tProclaim the holy birth!",
+          "And praises sing to God the King,",
+          "\tAnd peace to men on earth."
+        ],
+        [
+          "How silently, how silently,",
+          "\tThe wondrous gift is giv'n!",
+          "So God imparts to human hearts",
+          "\tThe blessings of His heav'n.",
+          "No ear may hear His coming,",
+          "\tBut in this world of sin,",
+          "Where meek souls will receive Him still,",
+          "\tThe dear Christ enters in."
+        ],
+        [
+          "O holy Child of Bethlehem,",
+          "\tDescend to us, we pray;",
+          "Cast out our sin, and enter in,",
+          "\tBe born in us today.",
+          "We hear the Christmas angels",
+          "\tThe great glad tidings tell;",
+          "O come to us, abide with us,",
+          "\tOur Lord Emmanuel!"
+        ]
+      ]
+    },
+    {
       "number": 35,
       "title": "O Sacred Head, Now Wounded",
       "meter": "7s. 6s. D.",
@@ -1662,6 +2296,54 @@
           "\tPour out Thy Spirit, fill with Thy love;",
           "Make me a temple meet for Thy dwelling,",
           "\tFit me for life and heaven above."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 68,
+      "title": "One Day",
+      "meter": "11.10.11.10. with refrain",
+      "author": "J. Wilbur Chapman",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "One day when heaven was filled with His praises,",
+          "One day when sin was as black as could be,",
+          "Jesus came forth to be born of a virgin,",
+          "Dwelt among men, my example is He!"
+        ],
+        [
+          "Living, He loved me; dying, He saved me;",
+          "Buried, He carried my sins far away;",
+          "Rising, He justified freely forever:",
+          "One day He's coming: O glorious day!"
+        ],
+        [
+          "One day they led Him up Calvary's mountain,",
+          "One day they nailed Him to die on the tree;",
+          "Suffering anguish, despised and rejected:",
+          "Bearing our sins, my Redeemer is He!"
+        ],
+        [
+          "One day they left Him alone in the garden,",
+          "One day He rested, from suffering free;",
+          "Angels came down o'er His tomb to keep vigil;",
+          "Hope of the hopeless, my Savior is He!"
+        ],
+        [
+          "One day the grave could conceal Him no longer,",
+          "One day the stone rolled away from the door;",
+          "Then He arose, over death He had conquered;",
+          "Now is ascended, my Lord evermore!"
+        ],
+        [
+          "One day the trumpet will sound for His coming,",
+          "One day the skies with His glory will shine;",
+          "Wonderful day, my beloved ones bringing;",
+          "Glorious Savior, this Jesus is mine!"
         ]
       ],
       "refrains": [
@@ -1846,6 +2528,39 @@
       ]
     },
     {
+      "number": 69,
+      "title": "Silent Night",
+      "meter": "Irregular",
+      "author": "Joseph Mohr; tr. John F. Young",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Silent night, holy night,",
+          "All is calm, all is bright",
+          "Round yon virgin mother and Child.",
+          "Holy Infant, so tender and mild,",
+          "\tSleep in heavenly peace,",
+          "\tSleep in heavenly peace."
+        ],
+        [
+          "Silent night, holy night,",
+          "Shepherds quake at the sight;",
+          "Glories stream from heaven afar,",
+          "Heav'nly hosts sing Alleluia!",
+          "\tChrist the Savior is born,",
+          "\tChrist the Savior is born!"
+        ],
+        [
+          "Silent night, holy night,",
+          "Son of God, love's pure light;",
+          "Radiant beams from Thy holy face",
+          "With the dawn of redeeming grace,",
+          "\tJesus, Lord, at Thy birth,",
+          "\tJesus, Lord, at Thy birth."
+        ]
+      ]
+    },
+    {
       "number": 16,
       "title": "Sweet Will of God",
       "meter": "9.8.9.8. with refrain",
@@ -1986,6 +2701,58 @@
       ]
     },
     {
+      "number": 70,
+      "title": "The First Noel",
+      "meter": "Irregular with refrain",
+      "author": "Traditional English carol",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "The first Noel the angel did say",
+          "Was to certain poor shepherds in fields as they lay;",
+          "In fields where they lay keeping their sheep,",
+          "On a cold winter's night that was so deep."
+        ],
+        [
+          "Noel, Noel, Noel, Noel,",
+          "Born is the King of Israel."
+        ],
+        [
+          "They looked up and saw a star",
+          "Shining in the east, beyond them far;",
+          "And to the earth it gave great light,",
+          "And so it continued both day and night."
+        ],
+        [
+          "And by the light of that same star",
+          "Three wise men came from country far;",
+          "To seek for a king was their intent,",
+          "And to follow the star wherever it went."
+        ],
+        [
+          "This star drew nigh to the northwest,",
+          "O'er Bethlehem it took its rest;",
+          "And there it did both stop and stay,",
+          "Right over the place where Jesus lay."
+        ],
+        [
+          "Then entered in those wise men three,",
+          "Full reverently upon their knee,",
+          "And offered there, in His presence,",
+          "Their gold and myrrh and frankincense."
+        ],
+        [
+          "Then let us all with one accord",
+          "Sing praises to our heav'nly Lord,",
+          "That hath made heav'n and earth of naught,",
+          "And with His blood mankind hath bought."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
       "number": 17,
       "title": "The Lord Is My Light",
       "meter": "Irregular",
@@ -2064,6 +2831,167 @@
       ]
     },
     {
+      "number": 71,
+      "title": "The Strife Is O'er",
+      "meter": "8.8.8. with alleluia",
+      "author": "Latin; tr. Francis Pott",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "The strife is o'er, the battle done;",
+          "The victory of life is won;",
+          "The song of triumph has begun.",
+          "\tAlleluia!"
+        ],
+        [
+          "The pow'rs of death have done their worst,",
+          "But Christ their legions hath dispersed:",
+          "Let shout of holy joy outburst.",
+          "\tAlleluia!"
+        ],
+        [
+          "The three sad days are quickly sped,",
+          "He rises glorious from the dead:",
+          "All glory to our risen Head!",
+          "\tAlleluia!"
+        ],
+        [
+          "He closed the yawning gates of hell,",
+          "The bars from heav'n's high portals fell;",
+          "Let hymns of praise His triumphs tell!",
+          "\tAlleluia!"
+        ],
+        [
+          "Lord, by the stripes which wounded Thee,",
+          "From death's dread sting Thy servants free,",
+          "That we may live and sing to Thee.",
+          "\tAlleluia!"
+        ]
+      ]
+    },
+    {
+      "number": 72,
+      "title": "There Is a Green Hill Far Away",
+      "meter": "C.M.",
+      "author": "Cecil Frances Alexander",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "There is a green hill far away,",
+          "\tWithout a city wall,",
+          "Where the dear Lord was crucified,",
+          "\tWho died to save us all."
+        ],
+        [
+          "We may not know, we cannot tell",
+          "\tWhat pains He had to bear;",
+          "But we believe it was for us",
+          "\tHe hung and suffered there."
+        ],
+        [
+          "He died that we might be forgiv'n,",
+          "\tHe died to make us good,",
+          "That we might go at last to heav'n,",
+          "\tSaved by His precious blood."
+        ],
+        [
+          "There was no other good enough",
+          "\tTo pay the price of sin;",
+          "He only could unlock the gate",
+          "\tOf heav'n, and let us in."
+        ],
+        [
+          "O dearly, dearly has He loved,",
+          "\tAnd we must love Him too,",
+          "And trust in His redeeming blood,",
+          "\tAnd try His works to do."
+        ]
+      ]
+    },
+    {
+      "number": 73,
+      "title": "Thine Be the Glory",
+      "meter": "10.11.11.11. with refrain",
+      "author": "Edmond L. Budry; tr. Richard B. Hoyle",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Thine be the glory, risen, conqu'ring Son;",
+          "Endless is the vict'ry Thou o'er death hast won;",
+          "Angels in bright raiment rolled the stone away,",
+          "Kept the folded grave-clothes where Thy body lay."
+        ],
+        [
+          "Thine be the glory, risen, conqu'ring Son;",
+          "Endless is the vict'ry Thou o'er death hast won."
+        ],
+        [
+          "Lo! Jesus meets us, risen from the tomb;",
+          "Lovingly He greets us, scatters fear and gloom;",
+          "Let the church with gladness hymns of triumph sing,",
+          "For her Lord now liveth; death hath lost its sting."
+        ],
+        [
+          "No more we doubt Thee, glorious Prince of life;",
+          "Life is naught without Thee; aid us in our strife;",
+          "Make us more than conqu'rors, through Thy deathless love;",
+          "Bring us safe through Jordan to Thy home above."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 74,
+      "title": "Thou Didst Leave Thy Throne",
+      "meter": "Irregular",
+      "author": "Emily E. S. Elliott",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Thou didst leave Thy throne and Thy kingly crown",
+          "\tWhen Thou camest to earth for me;",
+          "But in Bethlehem's home was there found no room",
+          "\tFor Thy holy nativity.",
+          "O come to my heart, Lord Jesus,",
+          "\tThere is room in my heart for Thee."
+        ],
+        [
+          "Heaven's arches rang when the angels sang,",
+          "\tProclaiming Thy royal degree;",
+          "But of lowly birth didst Thou come to earth,",
+          "\tAnd in great humility.",
+          "O come to my heart, Lord Jesus,",
+          "\tThere is room in my heart for Thee."
+        ],
+        [
+          "The foxes found rest, and the birds their nest",
+          "\tIn the shade of the forest tree;",
+          "But Thy couch was the sod, O Thou Son of God,",
+          "\tIn the deserts of Galilee.",
+          "O come to my heart, Lord Jesus,",
+          "\tThere is room in my heart for Thee."
+        ],
+        [
+          "Thou camest, O Lord, with the living word",
+          "\tThat should set Thy people free;",
+          "But with mocking scorn, and with crown of thorn,",
+          "\tThey bore Thee to Calvary.",
+          "O come to my heart, Lord Jesus,",
+          "\tThere is room in my heart for Thee."
+        ],
+        [
+          "When the heav'ns shall ring, and the angels sing,",
+          "\tAt Thy coming to victory,",
+          "Let Thy voice call me home, saying, \"Yet there is room,",
+          "\tThere is room at My side for thee.\"",
+          "My heart shall rejoice, Lord Jesus,",
+          "\tWhen Thou comest and callest for me."
+        ]
+      ]
+    },
+    {
       "number": 41,
       "title": "To God Be the Glory",
       "meter": "11s. with refrain",
@@ -2135,6 +3063,138 @@
       ],
       "refrains": [
         1
+      ]
+    },
+    {
+      "number": 75,
+      "title": "We Three Kings",
+      "meter": "8.8.4.4.6. with refrain",
+      "author": "John H. Hopkins, Jr.",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "We three kings of Orient are;",
+          "Bearing gifts we traverse afar,",
+          "\tField and fountain,",
+          "\tMoor and mountain,",
+          "Following yonder star."
+        ],
+        [
+          "O star of wonder, star of night,",
+          "Star with royal beauty bright,",
+          "\tWestward leading,",
+          "\tStill proceeding,",
+          "Guide us to thy perfect light."
+        ],
+        [
+          "Born a King on Bethlehem's plain,",
+          "Gold I bring to crown Him again,",
+          "\tKing forever,",
+          "\tCeasing never,",
+          "Over us all to reign."
+        ],
+        [
+          "Frankincense to offer have I;",
+          "Incense owns a Deity nigh;",
+          "\tPrayer and praising,",
+          "\tAll men raising,",
+          "Worship Him, God on high."
+        ],
+        [
+          "Myrrh is mine; its bitter perfume",
+          "Breathes a life of gathering gloom;",
+          "\tSorrowing, sighing,",
+          "\tBleeding, dying,",
+          "Sealed in the stone-cold tomb."
+        ],
+        [
+          "Glorious now behold Him arise,",
+          "King and God and Sacrifice;",
+          "\tAlleluia,",
+          "\tAlleluia,",
+          "Sounds through the earth and skies."
+        ]
+      ],
+      "refrains": [
+        1
+      ]
+    },
+    {
+      "number": 76,
+      "title": "Were You There",
+      "meter": "Irregular",
+      "author": "African American spiritual",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "Were you there when they crucified my Lord?",
+          "Were you there when they crucified my Lord?",
+          "Oh! Sometimes it causes me to tremble, tremble, tremble.",
+          "Were you there when they crucified my Lord?"
+        ],
+        [
+          "Were you there when they nailed Him to the tree?",
+          "Were you there when they nailed Him to the tree?",
+          "Oh! Sometimes it causes me to tremble, tremble, tremble.",
+          "Were you there when they nailed Him to the tree?"
+        ],
+        [
+          "Were you there when they pierced Him in the side?",
+          "Were you there when they pierced Him in the side?",
+          "Oh! Sometimes it causes me to tremble, tremble, tremble.",
+          "Were you there when they pierced Him in the side?"
+        ],
+        [
+          "Were you there when the sun refused to shine?",
+          "Were you there when the sun refused to shine?",
+          "Oh! Sometimes it causes me to tremble, tremble, tremble.",
+          "Were you there when the sun refused to shine?"
+        ],
+        [
+          "Were you there when they laid Him in the tomb?",
+          "Were you there when they laid Him in the tomb?",
+          "Oh! Sometimes it causes me to tremble, tremble, tremble.",
+          "Were you there when they laid Him in the tomb?"
+        ]
+      ]
+    },
+    {
+      "number": 77,
+      "title": "What Child Is This?",
+      "meter": "8.7.8.7. with refrain",
+      "author": "William C. Dix",
+      "authorSource": "songs/",
+      "stanzas": [
+        [
+          "What Child is this, who, laid to rest,",
+          "\tOn Mary's lap is sleeping?",
+          "Whom angels greet with anthems sweet,",
+          "\tWhile shepherds watch are keeping?",
+          "This, this is Christ the King,",
+          "\tWhom shepherds guard and angels sing;",
+          "Haste, haste to bring Him laud,",
+          "\tThe Babe, the Son of Mary."
+        ],
+        [
+          "Why lies He in such mean estate",
+          "\tWhere ox and ass are feeding?",
+          "Good Christian, fear: for sinners here",
+          "\tThe silent Word is pleading.",
+          "Nails, spear shall pierce Him through,",
+          "\tThe cross be borne for me, for you;",
+          "Hail, hail the Word made flesh,",
+          "\tThe Babe, the Son of Mary."
+        ],
+        [
+          "So bring Him incense, gold, and myrrh,",
+          "\tCome, peasant, king, to own Him;",
+          "The King of kings salvation brings,",
+          "\tLet loving hearts enthrone Him.",
+          "Raise, raise the song on high,",
+          "\tThe virgin sings her lullaby;",
+          "Joy, joy, for Christ is born,",
+          "\tThe Babe, the Son of Mary."
+        ]
       ]
     },
     {
